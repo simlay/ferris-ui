@@ -1,7 +1,7 @@
 #[derive(Debug)] // needed to be able to return TestResult from #[test] fns
 pub enum TestError {}
 pub type TestResult = Result<(), TestError>;
-use std::fmt::{Display, Debug};
+use std::fmt::{Debug, Display};
 impl<T: Display + Debug> From<T> for TestError {
     #[track_caller]
     fn from(value: T) -> Self {

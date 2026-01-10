@@ -29,7 +29,7 @@ mod native {
     use super::*;
     use objc2::rc::Retained;
     use objc2::runtime::ProtocolObject;
-    use objc2::{define_class, msg_send, DeclaredClass, MainThreadOnly, Ivars};
+    use objc2::{DeclaredClass, Ivars, MainThreadOnly, define_class, msg_send};
     use objc2_foundation::{MainThreadMarker, NSObject, NSObjectProtocol, NSString};
     use objc2_ui_kit::{UIColor, UIResponder, UIScrollViewDelegate, UITextViewDelegate, UIView};
     use std::cell::RefCell;
@@ -84,7 +84,7 @@ mod native {
     );
 
     impl UITextView {
-        pub fn new(mtm: MainThreadMarker/*, proxy: EventLoopProxy<GUIEvent>*/) -> Retained<Self> {
+        pub fn new(mtm: MainThreadMarker, /*, proxy: EventLoopProxy<GUIEvent>*/) -> Retained<Self> {
             let delegate: Retained<TextFieldDelegate> =
                 unsafe { objc2::msg_send![TextFieldDelegate::alloc(mtm), init] };
             let this = Self::alloc(mtm).set_ivars(Ivars::<Self> {

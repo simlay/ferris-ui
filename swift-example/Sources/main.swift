@@ -31,7 +31,7 @@ struct ContentView: View {
             //.padding()
             //.border(.green)
             TextEditor(text: $text).border(.green)
-            //Text("\(text)")        .border(.green)
-        }.border(.red)
+            Text("\(text)")        .border(.green)
+        }.border(.red).padding(0.0)
     }
 }

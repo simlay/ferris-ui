@@ -8,7 +8,6 @@ use winit::event_loop::{ActiveEventLoop, EventLoopProxy};
 use winit::raw_window_handle::{HasWindowHandle, RawWindowHandle};
 use winit::window::{Window, WindowId};
 
-
 pub struct App {
     window: Option<Window>,
     root_ui_view: Option<crate::NativeBox<crate::NativeView>>,
@@ -47,12 +46,13 @@ impl ApplicationHandler<GUIEvent> for App {
             .create_window(Window::default_attributes())
             .unwrap();
 
-        match window.window_handle().map(|handle| handle.as_raw())  {
+        match window.window_handle().map(|handle| handle.as_raw()) {
             Ok(RawWindowHandle::UiKit(handle)) => {
                 use objc2::rc::Retained;
                 use objc2_ui_kit::UIView;
                 let ui_view = handle.ui_view.as_ptr();
-                let ui_view: Retained<UIView> = unsafe { Retained::retain(ui_view.cast()) }.unwrap();
+                let ui_view: Retained<UIView> =
+                    unsafe { Retained::retain(ui_view.cast()) }.unwrap();
                 let root_frame = ui_view.frame();
                 let root_view = (self.root_view_fn)(self.proxy.clone());
                 let root_ui_view = root_view.raw_view();

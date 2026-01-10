@@ -1,9 +1,6 @@
-use ferris_ui::{
-    NativeView,
-    EnvMarker,
-};
 use ferris_ui::winit::event_loop::{ControlFlow, EventLoop, EventLoopProxy};
 use ferris_ui::{App, GUIEvent, Text, TextEditor, VStack, View};
+use ferris_ui::{EnvMarker, NativeView};
 
 fn main() {
     #[cfg(debug_assertions)]
@@ -36,7 +33,7 @@ impl MyView {
     pub fn new(proxy: EventLoopProxy<GUIEvent>) -> Box<dyn View> {
         let mtm = EnvMarker::new().expect("Failed to get main thread marker");
         //let label = UIText::new(mtm).with_text("Current text : ");
-        let label : Text = Text::new("foobar", mtm);
+        let label: Text = Text::new("foobar", mtm);
 
         /*
         let switch_label_cloned = label.clone();
@@ -56,6 +53,8 @@ impl MyView {
         */
 
         let label_for_text_view = label.clone();
+        let text = Text::new("Hello from VStack", mtm);
+        let lower_text = text.clone();
         let text_view = TextEditor::new(mtm/*, proxy.clone()*/)
             .with_event_fn(Box::new(move |text_field| {
                 let new_text = text_field.get_text();
@@ -63,46 +62,27 @@ impl MyView {
                 if new_text == "exit" {
                     std::process::exit(0);
                 }
-                label_for_text_view.set_text(text);
+                label_for_text_view.set_text(text.clone());
+                lower_text.set_text(text);
             }))
             /*
             .with_place_holder_text("PLACE HOLDER TEXT".into())
             */
                 ;
 
-        /*
-        let label_for_text_field = label.clone();
-        let text_field = TextField::new(mtm, proxy.clone())
-            .with_event_fn(Box::new(move |text_field| {
-                let new_text = text_field.get_text().unwrap_or_default();
-                let text = format!("Current text: {new_text}");
-                label_for_text_field.set_text(text);
-            }))
-            .with_place_holder_text("PLACE HOLDER TEXT".into())
-                ;
-
-        let image = Image::new(mtm, ImageType::SystemIcon("clock".into()));
-        */
-
-        /*
         let vstack = VStack::new(
             mtm,
-            vec![
-                Box::new(label.clone()),
-                /*
-                Box::new(image.clone()),
-                Box::new(switch.clone()),
-                */
-                //Box::new(text_field),
-                Box::new(text_view),
-            ],
+            vec![Box::new(label.clone()), Box::new(text_view), Box::new(text)],
         )
-            ;
-            */
+        .with_top_padding(20.0)
+        .with_left_padding(10.0)
+        .with_bottom_padding(15.0)
+        .with_right_padding(12.0);
         //.with_background_color(UIColor::whiteColor());
-        Box::new(Self { proxy, inner: Box::new(text_view)})
-
-        //Box::new(Self { proxy, inner: Box::new(vstack)})
+        Box::new(Self {
+            proxy,
+            inner: Box::new(vstack),
+        })
     }
 }
 impl View for MyView {
@@ -115,9 +95,11 @@ fn create_observer(
     name: &objc2_foundation::NSNotificationName,
     handler: impl Fn(&objc2_foundation::NSNotification) + 'static,
 ) -> objc2::rc::Retained<objc2::runtime::ProtocolObject<dyn objc2_foundation::NSObjectProtocol>> {
-    let block = block2::RcBlock::new(move |notification: std::ptr::NonNull<objc2_foundation::NSNotification>| {
-        handler(unsafe { notification.as_ref() });
-    });
+    let block = block2::RcBlock::new(
+        move |notification: std::ptr::NonNull<objc2_foundation::NSNotification>| {
+            handler(unsafe { notification.as_ref() });
+        },
+    );
 
     unsafe { center.addObserverForName_object_queue_usingBlock(Some(name), None, None, &block) }
 }

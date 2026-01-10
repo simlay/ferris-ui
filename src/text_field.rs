@@ -1,12 +1,11 @@
 use crate::{GUIEvent, View};
 use objc2::rc::Retained;
 use objc2::runtime::ProtocolObject;
-use objc2::{MainThreadOnly, define_class, msg_send, Ivars};
+use objc2::{Ivars, MainThreadOnly, define_class, msg_send};
 use objc2_foundation::{MainThreadMarker, NSObject, NSObjectProtocol, NSString};
 use objc2_ui_kit::{UIResponder, UIScrollViewDelegate, UITextField, UITextFieldDelegate, UIView};
 use std::cell::RefCell;
 use winit::event_loop::EventLoopProxy;
-
 
 define_class!(
     #[unsafe(super(UITextField, UIView, UIResponder, NSObject))]
@@ -45,7 +44,7 @@ define_class!(
             let text = sender.get_text();
             println!("DidEndEditing: {text:?}");
             /*
-            */
+             */
         }
 
         /*
@@ -74,7 +73,6 @@ impl TextField {
             let delegate = this.delegate().borrow();
             this.setDelegate(Some(ProtocolObject::from_ref(&*delegate.clone())));
         }
-
 
         this
     }

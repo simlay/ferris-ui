@@ -22,9 +22,7 @@ pub fn save_image(image: Retained<UIImage>) {
         NSSearchPathDomainMask::UserDomainMask,
         true,
     );
-    let data = UIImagePNGRepresentation(&image)
-        .unwrap()
-        .to_vec();
+    let data = UIImagePNGRepresentation(&image).unwrap().to_vec();
     println!("DATA IS {:?}", data.len());
 
     if let Some(path) = path.firstObject() {
@@ -47,8 +45,7 @@ pub fn path(ns_search_path: NSSearchPathDirectory) -> String {
 pub fn take_screenshot(size: CGSize) -> Option<Retained<UIImage>> {
     println!("Taking screenshot at size: {size:?}");
     UIGraphicsBeginImageContext(size);
-    let _renderer =
-        UIGraphicsImageRenderer::initWithSize(UIGraphicsImageRenderer::alloc(), size);
+    let _renderer = UIGraphicsImageRenderer::initWithSize(UIGraphicsImageRenderer::alloc(), size);
     let image = UIGraphicsGetImageFromCurrentImageContext();
     //let path = NSSearchPathDirectory::PicturesDirectory;
     UIGraphicsEndImageContext();

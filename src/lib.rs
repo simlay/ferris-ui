@@ -1,17 +1,17 @@
 #![feature(core_intrinsics)]
 #![feature(arbitrary_self_types)]
 mod app;
+mod navigator;
 pub mod screenshot;
 mod text;
 mod text_field;
 mod text_view;
 mod vstack;
-mod navigator;
 
 #[cfg(test)]
 mod test;
 #[cfg(test)]
-pub use test::{TestResult};
+pub use test::TestResult;
 
 pub use winit;
 cfg_if::cfg_if! {
@@ -27,7 +27,6 @@ cfg_if::cfg_if! {
         pub type NativeBox<T> = Box<T>;
     }
 }
-
 
 pub use app::App;
 /*
