@@ -1,6 +1,5 @@
 use ferris_ui::winit::event_loop::{ControlFlow, EventLoop, EventLoopProxy};
-use ferris_ui::{App, GUIEvent, Text, TextEditor, VStack, View};
-use ferris_ui::{EnvMarker, NativeView};
+use ferris_ui::{App, EdgeInsets, EnvMarker, GUIEvent, NativeView, Text, TextEditor, VStack, View, ViewPaddingExt};
 
 fn main() {
     #[cfg(debug_assertions)]
@@ -20,6 +19,7 @@ fn main() {
     event_loop.set_control_flow(ControlFlow::Wait);
 
     let mut app = App::new(proxy, Box::new(MyView::new));
+    //let mut app = App::new(proxy, Box::new(PaddingDemoView::new));
     let _ = event_loop.run_app(&mut app);
 }
 
@@ -32,6 +32,7 @@ struct MyView {
 impl MyView {
     pub fn new(proxy: EventLoopProxy<GUIEvent>) -> Box<dyn View> {
         let mtm = EnvMarker::new().expect("Failed to get main thread marker");
+
         //let label = UIText::new(mtm).with_text("Current text : ");
         let label: Text = Text::new("foobar", mtm);
 
@@ -64,21 +65,17 @@ impl MyView {
                 }
                 label_for_text_view.set_text(text.clone());
                 lower_text.set_text(text);
-            }))
-            /*
-            .with_place_holder_text("PLACE HOLDER TEXT".into())
-            */
-                ;
+            }));
 
         let vstack = VStack::new(
             mtm,
-            vec![Box::new(label.clone()), Box::new(text_view), Box::new(text)],
+            vec![
+            Box::new(label.padding(10., mtm)),
+            Box::new(text.padding(20., mtm)),
+            Box::new(text_view),
+            ],
         )
-        .with_top_padding(20.0)
-        .with_left_padding(10.0)
-        .with_bottom_padding(15.0)
-        .with_right_padding(12.0);
-        //.with_background_color(UIColor::whiteColor());
+        .padding(10.0, mtm);
         Box::new(Self {
             proxy,
             inner: Box::new(vstack),

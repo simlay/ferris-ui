@@ -5,8 +5,8 @@ use objc2_foundation::{
 };
 use objc2_xc_test::XCTestCase;
 use objc2_xc_ui_automation::{
-    XCUIApplication, XCUIApplicationState, XCUICoordinate, XCUIDevice, XCUIElement,
-    XCUIElementSnapshot, XCUIElementTypeQueryProvider, XCUIScreenshot, XCUIScreenshotProviding,
+    XCUIApplication, XCUIDevice,
+    XCUIElementTypeQueryProvider, XCUIScreenshot, XCUIScreenshotProviding,
 };
 
 define_class!(
@@ -62,18 +62,18 @@ fn take_screenshot(app: &XCUIApplication, device: &XCUIDevice) {
 
     save_screenshot(&app.screenshot(), "screenshot".into());
     println!("{}", app.debugDescription());
-    let text_view = app.textViews().elementAtIndex(1);
+    let text_view = app.textViews().elementBoundByIndex(1);
     text_view.tap();
     text_view.typeText(&NSString::from_str("THIS IS SOME TEXT"));
 
     let siri = device.siriService();
     siri.activateWithVoiceRecognitionText(&NSString::from_str("What is the capital of germany?"));
 
-    std::thread::sleep_ms(1000);
+    std::thread::sleep(std::time::Duration::from_millis(1000));
 
     save_screenshot(&app.screenshot(), "screenshot".into());
-    //device.pressButton(objc2_xc_ui_automation::XCUIDeviceButton::Home);
-    //device.pressButton(objc2_xc_ui_automation::XCUIDeviceButton::Home);
+    device.pressButton(objc2_xc_ui_automation::XCUIDeviceButton::Home);
+    device.pressButton(objc2_xc_ui_automation::XCUIDeviceButton::Home);
 }
 
 fn save_screenshot(screenshot: &XCUIScreenshot, basename: String) {

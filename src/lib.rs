@@ -2,6 +2,7 @@
 #![feature(arbitrary_self_types)]
 mod app;
 mod navigator;
+mod padding;
 pub mod screenshot;
 mod text;
 mod text_field;
@@ -29,6 +30,7 @@ cfg_if::cfg_if! {
 }
 
 pub use app::App;
+pub use padding::{EdgeInsets, PaddedView, ViewPaddingExt};
 /*
 mod image;
 mod switch;

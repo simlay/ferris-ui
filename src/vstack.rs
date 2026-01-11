@@ -1,8 +1,8 @@
-use crate::View;
+use crate::{EdgeInsets, View};
 use objc2::rc::Retained;
 use objc2_foundation::MainThreadMarker;
 use objc2_ui_kit::{
-    UIColor, UIEdgeInsets, UILayoutConstraintAxis, UIStackView, UIStackViewAlignment,
+    UIColor, UILayoutConstraintAxis, UIStackView, UIStackViewAlignment,
     UIStackViewDistribution, UIView,
 };
 
@@ -10,10 +10,7 @@ type VStackChildren = Vec<Box<dyn View>>;
 pub struct VStack {
     children: VStackChildren,
     stack_view: Retained<UIStackView>,
-    top_padding: f64,
-    left_padding: f64,
-    bottom_padding: f64,
-    right_padding: f64,
+    padding: EdgeInsets,
 }
 
 impl VStack {
@@ -23,32 +20,47 @@ impl VStack {
         Self {
             children,
             stack_view,
-            top_padding: 0.0,
-            left_padding: 0.0,
-            bottom_padding: 0.0,
-            right_padding: 0.0,
+            padding: EdgeInsets::zero(),
         }
     }
 
-    pub fn with_top_padding(mut self, top_padding: f64) -> Self {
-        self.top_padding = top_padding;
+    /*
+    /// Set custom padding using EdgeInsets
+    pub fn with_padding(mut self, padding: EdgeInsets) -> Self {
+        self.padding = padding;
         self
     }
 
-    pub fn with_left_padding(mut self, left_padding: f64) -> Self {
-        self.left_padding = left_padding;
+    /// Set uniform padding on all edges
+    pub fn with_padding_all(mut self, value: f64) -> Self {
+        self.padding = EdgeInsets::all(value);
         self
     }
 
-    pub fn with_bottom_padding(mut self, bottom_padding: f64) -> Self {
-        self.bottom_padding = bottom_padding;
+    /// Set symmetric padding (horizontal and vertical)
+    pub fn with_padding_symmetric(mut self, horizontal: f64, vertical: f64) -> Self {
+        self.padding = EdgeInsets::symmetric(horizontal, vertical);
         self
     }
 
-    pub fn with_right_padding(mut self, right_padding: f64) -> Self {
-        self.right_padding = right_padding;
+    /// Set horizontal padding only
+    pub fn with_padding_horizontal(mut self, value: f64) -> Self {
+        self.padding = EdgeInsets::horizontal(value);
         self
     }
+
+    /// Set vertical padding only
+    pub fn with_padding_vertical(mut self, value: f64) -> Self {
+        self.padding = EdgeInsets::vertical(value);
+        self
+    }
+
+    /// Set specific padding for each edge
+    pub fn with_padding_only(mut self, top: f64, leading: f64, bottom: f64, trailing: f64) -> Self {
+        self.padding = EdgeInsets::only(top, leading, bottom, trailing);
+        self
+    }
+    */
 }
 
 impl View for VStack {
@@ -75,12 +87,7 @@ impl View for VStack {
         self.stack_view.setSpacing(0.);
 
         // Set layout margins using the component's padding fields
-        self.stack_view.setLayoutMargins(UIEdgeInsets {
-            top: self.top_padding,
-            left: self.left_padding,
-            bottom: self.bottom_padding,
-            right: self.right_padding,
-        });
+        self.stack_view.setLayoutMargins(self.padding.into());
 
         // Enable layout margins relative arrangement so the margins are actually applied
         self.stack_view.setLayoutMarginsRelativeArrangement(true);
@@ -96,8 +103,8 @@ impl View for VStack {
                  margins.top, margins.left, margins.bottom, margins.right);
 
         // Debug output to verify margins are being set
-        println!("VStack margins set: top={:.1}, left={:.1}, bottom={:.1}, right={:.1}",
-                 self.top_padding, self.left_padding, self.bottom_padding, self.right_padding);
+        println!("VStack margins set: top={:.1}, leading={:.1}, bottom={:.1}, trailing={:.1}",
+                 self.padding.top, self.padding.leading, self.padding.bottom, self.padding.trailing);
 
         Box::new(self.stack_view.as_ref())
     }
