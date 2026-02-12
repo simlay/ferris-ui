@@ -1,5 +1,8 @@
 use ferris_ui::winit::event_loop::{ControlFlow, EventLoop, EventLoopProxy};
-use ferris_ui::{App, EdgeInsets, EnvMarker, GUIEvent, NativeView, Text, TextEditor, VStack, View, ViewPaddingExt};
+use ferris_ui::{
+    App, EdgeInsets, EnvMarker, GUIEvent, NativeView, Text, TextEditor, VStack, View,
+    ViewPaddingExt,
+};
 
 fn main() {
     #[cfg(debug_assertions)]
@@ -56,8 +59,8 @@ impl MyView {
         let label_for_text_view = label.clone();
         let text = Text::new("Hello from VStack", mtm);
         let lower_text = text.clone();
-        let text_view = TextEditor::new(mtm/*, proxy.clone()*/)
-            .with_event_fn(Box::new(move |text_field| {
+        let text_view =
+            TextEditor::new(mtm /*, proxy.clone()*/).with_event_fn(Box::new(move |text_field| {
                 let new_text = text_field.get_text();
                 let text = format!("{new_text}");
                 if new_text == "exit" {
@@ -70,9 +73,9 @@ impl MyView {
         let vstack = VStack::new(
             mtm,
             vec![
-            Box::new(label.padding(10., mtm)),
-            Box::new(text.padding(20., mtm)),
-            Box::new(text_view),
+                Box::new(label.padding(10., mtm)),
+                Box::new(text.padding(20., mtm)),
+                Box::new(text_view),
             ],
         )
         .padding(10.0, mtm);

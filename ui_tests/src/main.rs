@@ -1,3 +1,4 @@
+#![no_main] // Required, we build this with `-bundle`.
 use ferris_ui::objc2::{ClassType, MainThreadOnly, define_class};
 use objc2_foundation::NSString;
 use objc2_foundation::{
@@ -5,8 +6,8 @@ use objc2_foundation::{
 };
 use objc2_xc_test::XCTestCase;
 use objc2_xc_ui_automation::{
-    XCUIApplication, XCUIDevice,
-    XCUIElementTypeQueryProvider, XCUIScreenshot, XCUIScreenshotProviding,
+    XCUIApplication, XCUIDevice, XCUIElementTypeQueryProvider, XCUIScreenshot,
+    XCUIScreenshotProviding,
 };
 
 define_class!(
@@ -37,7 +38,12 @@ define_class!(
         }
     }
 );
-fn main() {}
+
+/// Load and initialize the class such that XCTest can see it.
+#[ctor::ctor]
+unsafe fn setup() {
+    let _ = TestCase::class();
+}
 
 fn take_screenshot(app: &XCUIApplication, device: &XCUIDevice) {
     //println!("LAUNCHING APPLICATION");
@@ -92,10 +98,4 @@ fn save_screenshot(screenshot: &XCUIScreenshot, basename: String) {
         assert!(res, "failed writing screenshot");
         //let mut output = File::create(path).unwrap();
     }
-}
-
-/// Load and initialize the class such that XCTest can see it.
-#[ctor::ctor]
-unsafe fn setup() {
-    let _ = TestCase::class();
 }
