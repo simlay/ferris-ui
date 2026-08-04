@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"macro":[["format_smolstr",1]],"struct":["SmolStr"],"trait":["StrExt","ToSmolStr"]};

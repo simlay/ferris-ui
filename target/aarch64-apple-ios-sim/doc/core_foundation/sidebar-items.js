@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"macro":[["declare_TCFType",1],["impl_CFComparison",1],["impl_CFTypeDescription",1],["impl_TCFType",1]],"mod":["array","attributed_string","base","boolean","bundle","characterset","data","date","dictionary","error","filedescriptor","mach_port","number","propertylist","runloop","set","string","timezone","url","uuid"],"trait":["ConcreteCFType"]};

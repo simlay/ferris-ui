@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"macro":[["class",1],["declare_class",1],["extern_class",1],["extern_methods",1],["extern_protocol",1],["msg_send",1],["msg_send_bool",1],["msg_send_id",1],["sel",1]],"mod":["declare","encode","exception","mutability","rc","runtime","topics"],"trait":["ClassType","DeclaredClass","Message","ProtocolType"]};

@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"enum":["GUIEvent","ViewTree"],"mod":["screenshot"],"struct":["App","EdgeInsets","PaddedView","Text","TextEditor","TextField","VStack"],"trait":["View","ViewPaddingExt"],"type":["EnvMarker","NativeBox","NativeView"]};
